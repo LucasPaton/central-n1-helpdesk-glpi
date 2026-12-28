@@ -1,7 +1,7 @@
-<p align="center"><img src="docs/banner.svg" width="100%" alt="SuporTI: chamados com N1/N2, SLA e base de conhecimento no GLPI"></p>
+<p align="center"><img src="docs/banner.svg" width="100%" alt="Central N1: chamados com N1/N2, SLA e base de conhecimento no GLPI"></p>
 
 <p align="center">
-  <a href="https://github.com/LucasPaton/suporti-helpdesk-glpi/actions/workflows/ci.yml"><img src="https://github.com/LucasPaton/suporti-helpdesk-glpi/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/LucasPaton/central-n1-helpdesk-glpi/actions/workflows/ci.yml"><img src="https://github.com/LucasPaton/central-n1-helpdesk-glpi/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/GLPI%2010.0.28-0C2D48?style=flat-square" alt="GLPI 10.0.28">
   <img src="https://img.shields.io/badge/MariaDB%2010.11-0C2D48?style=flat-square&logo=mariadb&logoColor=60A5FA" alt="MariaDB 10.11">
   <img src="https://img.shields.io/badge/Docker%20Compose-0C2D48?style=flat-square&logo=docker&logoColor=60A5FA" alt="Docker Compose">
@@ -33,7 +33,7 @@ Ambiente de help desk que sobe com um comando e já nasce organizado segundo o I
 - Processo de atendimento ITIL: incidente x requisição, triagem, escalonamento N1 → N2 e encerramento ([processos](docs/processos.md)).
 - Configuração como código: o script aplica tudo pela API REST e é idempotente.
 - SLA de atender e de resolver por prioridade, contado em horário comercial, aplicado por regra de negócio.
-- Interface do GLPI em português, com uma paleta própria nas cores do projeto (`glpi/suporti.scss`).
+- Interface do GLPI em português, com uma paleta própria nas cores do projeto (`glpi/central-n1.scss`).
 - Backup e restauração do banco.
 
 Cada chamado de exemplo recebe o grupo pela categoria e o prazo pela prioridade:
@@ -56,7 +56,7 @@ flowchart LR
 |---|---|---|
 | Ambiente | `docker-compose.yml` | GLPI, MariaDB e serviço opcional de backup diário |
 | Configuração | `config/servicedesk.toml` | Calendário, SLA, grupos, categorias, artigos, chamados de exemplo e interface (idioma e paleta) |
-| Paleta | `glpi/suporti.scss` | Cores do projeto no GLPI, montada em `css/palettes/` |
+| Paleta | `glpi/central-n1.scss` | Cores do projeto no GLPI, montada em `css/palettes/` |
 | Script | `glpi_setup/` | Lê e valida o TOML, monta as chamadas e aplica pela API sem duplicar |
 | API | `scripts/habilitar_api.sh` | Liga a API REST, libera o acesso de fora do container e define as colunas da lista de chamados |
 | Backup | `scripts/backup.sh`, `scripts/restaurar.sh` | Dump compactado do banco e restauração |
@@ -68,8 +68,8 @@ flowchart LR
 Requisitos: Docker com Docker Compose e Python 3.12.
 
 ```bash
-git clone https://github.com/LucasPaton/suporti-helpdesk-glpi.git
-cd suporti-helpdesk-glpi
+git clone https://github.com/LucasPaton/central-n1-helpdesk-glpi.git
+cd central-n1-helpdesk-glpi
 docker compose up -d --wait        # a primeira vez leva alguns minutos (instalação automática)
 ./scripts/habilitar_api.sh
 python -m glpi_setup configurar

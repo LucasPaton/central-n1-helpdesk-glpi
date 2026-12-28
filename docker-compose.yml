@@ -32,8 +32,8 @@ services:
       GLPI_DB_PASSWORD: ${GLPI_DB_PASSWORD:-glpi-lab-trocar}
     volumes:
       - glpi_data:/var/glpi
-      # Paleta com as cores do projeto (Preferências > Personalização > Paleta: Suporti)
-      - ./glpi/suporti.scss:/var/www/glpi/css/palettes/suporti.scss:ro
+      # Paleta com as cores do projeto (Preferências > Personalização > Paleta: Central-n1)
+      - ./glpi/central-n1.scss:/var/www/glpi/css/palettes/central-n1.scss:ro
     ports:
       - "${GLPI_PORTA:-8080}:80"
     healthcheck:

@@ -7,11 +7,11 @@ dias = [1, 2, 3, 4, 5]   # 0 = domingo ... 6 = sabado
 inicio = "08:00"
 fim = "18:00"
 
-# Interface dos usuários padrão do GLPI: idioma e paleta de cores (glpi/suporti.scss).
+# Interface dos usuários padrão do GLPI: idioma e paleta de cores (glpi/central-n1.scss).
 [interface]
 usuarios = ["glpi", "tech", "normal", "post-only"]
 idioma = "pt_BR"
-paleta = "suporti"
+paleta = "central-n1"
 # Nomes fictícios exibidos no lugar dos logins padrão (glpi = conta do service desk).
 nomes = { glpi = "Service Desk", tech = "Rafael Lima", normal = "Camila Rocha", post-only = "Bruno Alves" }
 

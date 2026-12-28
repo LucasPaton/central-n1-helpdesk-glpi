@@ -122,7 +122,7 @@ def test_interface_em_portugues(cfg):
     ]
     configurar(api, cfg, log=lambda _: None)
     usuarios = {u["name"]: u for u in api.tabelas["User"]}
-    assert (usuarios["glpi"]["language"], usuarios["glpi"]["palette"]) == ("pt_BR", "suporti")
+    assert (usuarios["glpi"]["language"], usuarios["glpi"]["palette"]) == ("pt_BR", "central-n1")
     assert usuarios["normal"]["realname"] == "Camila Rocha"
     financeiro = next(t for t in api.tabelas["Ticket"] if t["name"] == "Internet fora na sala do financeiro")
     assert financeiro["_users_id_requester"] == 3
